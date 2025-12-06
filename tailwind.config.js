@@ -59,6 +59,7 @@ export default {
                     DEFAULT: 'hsl(var(--card))',
                     foreground: 'hsl(var(--card-foreground))'
                 },
+                'code-bg': 'hsl(var(--code-bg))',
                 education: {
                     blue: 'hsl(var(--education-blue))',
                     green: 'hsl(var(--education-green))'
