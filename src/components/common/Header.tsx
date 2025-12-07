@@ -15,8 +15,8 @@ const Header: React.FC = () => {
             <Link to="/" className="flex-shrink-0 flex items-center">
               {/* Please replace with your website logo */}
               <img
-                className="h-8 w-auto"
-                src={`https://miaoda-site-img.cdn.bcebos.com/placeholder/code_logo_default.png`}
+                className="h-8 w-auto rounded-full border border-blue-100 shadow-sm"
+                src="/favicon.png"
                 alt="Website logo"
               />
               {/* Please replace with your website name */}
