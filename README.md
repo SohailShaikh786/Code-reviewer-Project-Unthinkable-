@@ -66,3 +66,4 @@ Other files:
 
 - Keep environment variables (Supabase keys, API endpoints) out of git—use `.env.local`.  
 - Run `npm run lint` or your preferred static analysis before submitting changes.
+"# Code-reviewer-Project-Unthinkable-" 
