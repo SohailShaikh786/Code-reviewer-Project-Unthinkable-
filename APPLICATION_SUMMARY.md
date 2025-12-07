@@ -12,8 +12,7 @@ An intelligent code review platform that automatically analyzes source code file
 - Real-time file validation (size, type, naming)
 - Progress tracking during upload and analysis
 
-### 2. **AI-Powered Analysis**
-- Automated code review using OpenAI GPT-4
+- Automated code review using Hugging Face inference
 - Comprehensive analysis covering:
   - **Readability**: Naming conventions, comments, structure
   - **Modularity**: Code organization, function decomposition
@@ -75,8 +74,7 @@ An intelligent code review platform that automatically analyzes source code file
 - **Supabase Storage**: File storage with 1MB limit
 - **Supabase Edge Functions**: Serverless API endpoints
 
-### AI Integration
-- **OpenAI GPT-4**: Advanced code analysis
+- **Hugging Face LLMs**: Advanced code review
 - **Secure API calls**: Via Edge Functions (no key exposure)
 - **Structured prompts**: Optimized for code review
 
@@ -115,7 +113,7 @@ An intelligent code review platform that automatically analyzes source code file
 1. **Upload**: User uploads code file via drag-and-drop
 2. **Validation**: System validates file size, type, and name
 3. **Storage**: File is stored in Supabase Storage
-4. **Analysis**: Edge Function calls OpenAI API for analysis
+4. **Analysis**: Edge Function calls Hugging Face inference for analysis
 5. **Results**: Analysis results are stored in database
 6. **Display**: User views comprehensive review report
 7. **History**: All reviews are saved for future reference
@@ -142,7 +140,7 @@ JavaScript, TypeScript, Python, Java, C++, C, C#, Go, Rust, PHP, Ruby, Swift, Ko
 ## 🔧 Configuration
 
 ### Required Setup
-1. **OpenAI API Key**: Must be configured in Supabase secrets
+1. **Hugging Face token & endpoint**: configure `HF_API_TOKEN` and `HF_API_URL`
 2. **Supabase Project**: Already initialized and configured
 3. **Environment Variables**: Set in `.env` file
 
@@ -189,4 +187,4 @@ supabase/
 
 **Production Ready** ✅
 
-All core features implemented and tested. The application is ready for use once the OpenAI API key is configured.
+All core features implemented and tested. The application is ready for use once the Hugging Face token and endpoint are configured.

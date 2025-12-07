@@ -32,11 +32,14 @@ Deno.serve(async (req: Request) => {
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const openaiApiKey = Deno.env.get("OPENAI_API_KEY");
+    const hfApiUrl = Deno.env.get("HF_API_URL");
+    const hfApiToken = Deno.env.get("HF_API_TOKEN");
 
-    if (!openaiApiKey) {
+    if (!hfApiUrl || !hfApiToken) {
       return new Response(
-        JSON.stringify({ error: "OpenAI API key not configured" }),
+        JSON.stringify({
+          error: "Hugging Face inference endpoint or token not configured",
+        }),
         {
           status: 500,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -86,32 +89,26 @@ ${code}
 
 Respond ONLY with valid JSON, no additional text.`;
 
-    const openaiResponse = await fetch("https://api.openai.com/v1/chat/completions", {
+    const hfResponse = await fetch(hfApiUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "Authorization": `Bearer ${openaiApiKey}`,
+        "Authorization": `Bearer ${hfApiToken}`,
       },
       body: JSON.stringify({
-        model: "gpt-4o-mini",
-        messages: [
-          {
-            role: "system",
-            content: "You are a code review expert. Always respond with valid JSON only.",
-          },
-          {
-            role: "user",
-            content: prompt,
-          },
-        ],
-        temperature: 0.3,
-        max_tokens: 2000,
+        inputs: prompt,
+        parameters: {
+          max_new_tokens: 1200,
+          temperature: 0.3,
+          return_full_text: false,
+        },
+        options: { wait_for_model: true },
       }),
     });
 
-    if (!openaiResponse.ok) {
-      const errorText = await openaiResponse.text();
-      console.error("OpenAI API error:", errorText);
+    if (!hfResponse.ok) {
+      const errorText = await hfResponse.text();
+      console.error("Hugging Face API error:", errorText);
       
       await supabase
         .from("code_reviews")
@@ -119,7 +116,7 @@ Respond ONLY with valid JSON, no additional text.`;
         .eq("id", reviewId);
 
       return new Response(
-        JSON.stringify({ error: "Failed to analyze code with OpenAI" }),
+        JSON.stringify({ error: "Failed to analyze code via Hugging Face" }),
         {
           status: 500,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -127,14 +124,14 @@ Respond ONLY with valid JSON, no additional text.`;
       );
     }
 
-    const openaiData = await openaiResponse.json();
-    const analysisText = openaiData.choices[0]?.message?.content || "{}";
+    const hfData = await hfResponse.json();
+    const analysisText = hfData.generated_text ?? hfData[0]?.generated_text ?? "{}";
     
     let analysisResult;
     try {
       analysisResult = JSON.parse(analysisText);
     } catch (e) {
-      console.error("Failed to parse OpenAI response:", analysisText);
+      console.error("Failed to parse Hugging Face response:", analysisText);
       analysisResult = {
         readability: { score: 50, issues: [], suggestions: [] },
         modularity: { score: 50, issues: [], suggestions: [] },

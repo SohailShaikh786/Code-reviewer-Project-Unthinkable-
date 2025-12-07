@@ -6,9 +6,9 @@
   - [x] 1.2 Create database schema (reviews table)
   - [x] 1.3 Create storage bucket for code files
 - [x] 2. Create Edge Function for LLM integration
-  - [x] 2.1 Write edge function to call OpenAI API
+   - [x] 2.1 Write edge function to call Hugging Face inference
   - [x] 2.2 Deploy edge function
-  - [x] 2.3 Add secrets for OpenAI API key
+  - [x] 2.3 Add secrets for Hugging Face token and endpoint
 - [x] 3. Set up type definitions
   - [x] 3.1 Create types for Review, CodeFile, etc.
   - [x] 3.2 Create Supabase client setup

@@ -1,5 +1,3 @@
-# Welcome to Your Miaoda Project
-
 ## Project Info
 
 ## Project Directory
@@ -18,75 +16,53 @@
 │   ├── App.tsx # Entry file
 │   ├── components # Components directory
 │   ├── context # Context directory
-│   ├── db # Database configuration directory
-│   ├── hooks # Common hooks directory
-│   ├── index.css # Global styles
-│   ├── layout # Layout directory
-│   ├── lib # Utility library directory
-│   ├── main.tsx # Entry file
-│   ├── routes.tsx # Routing configuration
-│   ├── pages # Pages directory
-│   ├── services # Database interaction directory
-│   ├── types # Type definitions directory
-├── tsconfig.app.json # TypeScript frontend configuration file
-├── tsconfig.json # TypeScript configuration file
-├── tsconfig.node.json # TypeScript Node.js configuration file
-└── vite.config.ts # Vite configuration file
 ```
 
-## Tech Stack
-
-Vite, TypeScript, React, Supabase
-
-## Development Guidelines
-
-### How to edit code locally?
-
-You can choose [VSCode](https://code.visualstudio.com/Download) or any IDE you prefer. The only requirement is to have Node.js and npm installed.
-
-### Environment Requirements
+1. Clone the repository: `git clone <repo-url>`
+2. Enter the project folder: `cd <your-folder>` (replace with your local path).
+3. Install dependencies:
 
 ```
-# Node.js ≥ 20
-# npm ≥ 10
-Example:
-# node -v   # v20.18.3
-# npm -v    # 10.8.2
+npm install
 ```
 
-### Installing Node.js on Windows
+## Development commands
+
+| Command | Purpose |
+| ------- | ------- |
+| `npm run dev -- --host 127.0.0.1` | Start the Vite dev server bound to localhost. |
+| `npx vite --host 127.0.0.1` | Alternative dev server command if the npm script fails. |
+
+Run these commands from the project root.
+
+## Hugging Face configuration (required for code analysis)
+
+- `HF_API_URL` – the inference endpoint for your chosen Hugging Face chat model (e.g., `https://api-inference.huggingface.co/models/meta-llama/Llama-3-7b-chat-hf`).  
+- `HF_API_TOKEN` – your Hugging Face access token (`hf_...`).  
+
+Add those to your local `.env` (or `.env.local`) and the Supabase secret configuration so the edge function can fetch the model response.
+
+## Project structure highlights
 
 ```
-# Step 1: Visit the Node.js official website: https://nodejs.org/, click download. The website will automatically suggest a suitable version (32-bit or 64-bit) for your system.
-# Step 2: Run the installer: Double-click the downloaded installer to run it.
-# Step 3: Complete the installation: Follow the installation wizard to complete the process.
-# Step 4: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
+src/
+├── App.tsx          # Main React entry
+├── main.tsx         # Vite entry
+├── routes.tsx       # Route definitions
+├── db/              # Supabase utils and API helpers
+├── pages/           # Page components
+├── components/      # Reusable UI pieces
+├── lib/              # Helpers (aliases configured via tsconfig)
 ```
 
-### Installing Node.js on macOS
+Other files:
 
-```
-# Step 1: Using Homebrew (Recommended method): Open Terminal. Type the command `brew install node` and press Enter. If Homebrew is not installed, you need to install it first by running the following command in Terminal:
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-Alternatively, use the official installer: Visit the Node.js official website. Download the macOS .pkg installer. Open the downloaded .pkg file and follow the prompts to complete the installation.
-# Step 2: Verify installation: Open Command Prompt (cmd) or your IDE terminal, and type `node -v` and `npm -v` to check if Node.js and npm are installed correctly.
-```
+- `package.json` – npm scripts and dependencies.  
+- `tsconfig*.json` – TypeScript configuration layers.  
+- `vite.config.ts` – Vite build settings.  
+- `components.json` – @shadcn UI aliases and theming.
 
-### After installation, follow these steps:
+## Notes for contributors
 
-```
-# Step 1: Download the code package
-# Step 2: Extract the code package
-# Step 3: Open the code package with your IDE and navigate into the code directory
-# Step 4: In the IDE terminal, run the command to install dependencies: npm i
-# Step 5: In the IDE terminal, run the command to start the development server: npm run dev -- --host 127.0.0.1
-# Step 6: if step 5 failed, try this command to start the development server: npx vite --host 127.0.0.1
-```
-
-### How to develop backend services?
-
-Configure environment variables and install relevant dependencies.If you need to use a database, please use the official version of Supabase.
-
-## Learn More
-
-You can also check the help documentation: Download and Building the app（ [https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en](https://intl.cloud.baidu.com/en/doc/MIAODA/s/download-and-building-the-app-en)）to learn more detailed content.
+- Keep environment variables (Supabase keys, API endpoints) out of git—use `.env.local`.  
+- Run `npm run lint` or your preferred static analysis before submitting changes.

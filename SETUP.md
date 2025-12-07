@@ -7,7 +7,7 @@ The Code Review Assistant is an automated code review platform that analyzes sou
 ## Features
 
 ✅ **Code Upload** - Drag-and-drop interface for uploading code files (max 1MB)
-✅ **Automated Analysis** - AI-powered code review using OpenAI GPT-4
+✅ **Automated Analysis** - AI-powered code review using Hugging Face LLM
 ✅ **Comprehensive Reports** - Detailed analysis of readability, modularity, and bugs
 ✅ **Review History** - View all previous code reviews
 ✅ **Score Metrics** - Visual score indicators for code quality
@@ -17,35 +17,33 @@ The Code Review Assistant is an automated code review platform that analyzes sou
 
 - **Frontend**: React + TypeScript + Tailwind CSS + shadcn/ui
 - **Backend**: Supabase (Database + Storage + Edge Functions)
-- **AI**: OpenAI GPT-4 API
+- **AI**: Hugging Face inference API
 - **File Upload**: React Dropzone
 - **Routing**: React Router
 
 ## Configuration Required
 
-### 1. OpenAI API Key
+### 1. Hugging Face inference key
 
-The application requires an OpenAI API key to perform code analysis. You need to update the Supabase secret:
-
-**Important**: Replace the placeholder API key with your actual OpenAI API key:
+The application requires a Hugging Face token and inference endpoint to perform code analysis. Add/update the Supabase secret with:
 
 ```
-OPENAI_API_KEY=your-actual-openai-api-key-here
+HF_API_TOKEN=hf_<your-token>
+HF_API_URL=https://api-inference.huggingface.co/models/meta-llama/Llama-2-7b-chat-hf
 ```
 
-To get an OpenAI API key:
-1. Visit https://platform.openai.com/
-2. Sign up or log in
-3. Navigate to API Keys section
-4. Create a new API key
-5. Update the Supabase secret with your key
+To obtain them:
+1. Visit https://huggingface.co/ (register if needed).
+2. Create an access token under **Settings → Access Tokens** (scope `read`).
+3. Use the model card’s “Use in Inference API” section to copy the endpoint URL.
+4. Paste both values into your `.env` (or `.env.local`) and Supabase secrets.
 
 ### 2. Database & Storage
 
 The application uses Supabase for:
 - **Database**: Stores code review records and analysis results
 - **Storage**: Stores uploaded code files (max 1MB per file)
-- **Edge Functions**: Securely calls OpenAI API with your API key
+- **Edge Functions**: Securely calls Hugging Face inference endpoint
 
 All database tables and storage buckets are already configured.
 
@@ -83,7 +81,7 @@ The application supports code review for:
 
 1. File is uploaded to Supabase Storage
 2. A review record is created in the database
-3. The code is sent to OpenAI for analysis via Edge Function
+3. The code is sent to Hugging Face for analysis via Edge Function
 4. Analysis results are stored in the database
 5. You're redirected to the review detail page
 
@@ -121,8 +119,7 @@ The application uses a professional color scheme:
 
 ## Troubleshooting
 
-### Analysis Failed
-- Check that your OpenAI API key is valid and has credits
+- Check that your Hugging Face token is valid
 - Ensure the code file is valid and not corrupted
 - Try uploading a smaller file
 
@@ -131,14 +128,12 @@ The application uses a professional color scheme:
 - Check that filename doesn't contain Chinese characters
 - Ensure file extension is supported
 
-### Slow Analysis
 - Large files take longer to analyze
-- OpenAI API response time varies
+- Hugging Face inference latency depends on model/queue
 - Check your internet connection
 
-## Security
-
-- OpenAI API key is stored securely in Supabase secrets
+- Hugging Face token is stored securely in Supabase secrets
+- Hugging Face token is stored securely in Supabase secrets
 - API calls are made server-side via Edge Functions
 - No API keys are exposed to the frontend
 - File uploads are validated for size and type

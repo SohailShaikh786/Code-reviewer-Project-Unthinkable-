@@ -33,7 +33,7 @@ An automated code review platform that analyzes source code files for readabilit
 - Handle multiple programming languages
 
 ### 2.6 LLM Integration
-- Integrate OpenAI, Azure, or similar LLM services
+- Integrate Hugging Face inference API (or similar self-hosted LLM)
 - Use optimized prompts for code review analysis
 - Example prompt:'Review this code for readability, modularity, optimization, and potential bugs. Provide improvement suggestions with examples and best practices.'
 
